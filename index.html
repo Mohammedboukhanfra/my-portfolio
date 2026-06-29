@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOHAMMED | Cyber Security & Intelligence Operator</title>
+    <style>
+        :root {
+            --bg-color: #050811;
+            --panel-bg: rgba(10, 16, 32, 0.85);
+            --neon-cyan: #00f0ff;
+            --neon-green: #39ff14;
+            --neon-red: #ff3366;
+            --text-main: #e2e8f0;
+            --text-muted: #64748b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            overflow-x: hidden;
+            background-image: 
+                linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+            background-size: 20px 20px;
+            padding: 20px;
+        }
+
+        /* Scanline Effect */
+        body::before {
+            content: " ";
+            display: block;
+            position: fixed;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            z-index: 99999;
+            opacity: 0.8;
+            pointer-events: none;
+            background-size: 100% 4px, 6px 100%;
+        }
+
+        .cyber-grid {
+            max-width: 800px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            padding-top: 10px;
+        }
+
+        /* Terminal Header */
+        .panel {
+            background: var(--panel-bg);
+            border: 1px solid #1e293b;
+            border-left: 4px solid var(--neon-cyan);
+            border-radius: 4px;
+            padding: 25px;
+            position: relative;
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.05);
+            backdrop-filter: blur(10px);
+        }
+
+        .panel-green {
+            border-left: 4px solid var(--neon-green);
+            box-shadow: 0 0 20px rgba(57, 255, 20, 0.05);
+        }
+
+        .terminal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px dashed #1e293b;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .dots {
+            display: flex;
+            gap: 6px;
+        }
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+        .dot-r { background: var(--neon-red); }
+        .dot-y { background: #ffaa00; }
+        .dot-g { background: var(--neon-green); }
+
+        /* Profile Section */
+        .profile-title {
+            font-size: 28px;
+            font-weight: bold;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+            text-shadow: 0 0 10px rgba(255,255,255,0.2);
+        }
+
+        .glitch-text {
+            color: var(--neon-cyan);
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+            background: rgba(0,0,0,0.3);
+            padding: 15px;
+            border-radius: 4px;
+            border: 1px solid #1e293b;
+        }
+
+        .stat-item {
+            font-size: 12px;
+        }
+        .stat-label { color: var(--text-muted); }
+        .stat-value { color: var(--neon-green); font-weight: bold; }
+        .stat-value.active { color: var(--neon-cyan); }
+
+        /* Skills Radar Lines */
+        .skill-bar {
+            margin-bottom: 15px;
+        }
+        .skill-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+        .skill-progress-bg {
+            background: #111827;
+            height: 8px;
+            border-radius: 2px;
+            border: 1px solid #1e293b;
+            overflow: hidden;
+        }
+        .skill-progress {
+            background: linear-gradient(90deg, var(--neon-green), var(--neon-cyan));
+            height: 100%;
+            box-shadow: 0 0 8px var(--neon-green);
+        }
+
+        /* Hacking Logs Area */
+        .logs-area {
+            background: #02040a;
+            font-family: monospace;
+            padding: 15px;
+            border-radius: 4px;
+            height: 120px;
+            overflow-y: hidden;
+            font-size: 11px;
+            color: var(--neon-green);
+            border: 1px solid #121d33;
+        }
+
+        /* Action Buttons / Links */
+        .cyber-links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .cyber-btn {
+            background: rgba(0, 240, 255, 0.03);
+            color: var(--text-main);
+            padding: 15px;
+            border: 1px solid #1e293b;
+            border-radius: 4px;
+            text-align: center;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cyber-btn::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 240, 255, 0.15), transparent);
+            transition: 0.5s;
+        }
+
+        .cyber-btn:hover::before {
+            left: 100%;
+        }
+
+        .cyber-btn:hover {
+            border-color: var(--neon-cyan);
+            color: var(--neon-cyan);
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.2);
+            background: rgba(0, 240, 255, 0.07);
+            transform: translateY(-2px);
+        }
+
+        .cyber-btn.insta-btn:hover {
+            border-color: #ff3366;
+            color: #ff3366;
+            box-shadow: 0 0 15px rgba(255, 51, 102, 0.2);
+            background: rgba(255, 51, 102, 0.07);
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 10px;
+            color: var(--text-muted);
+            margin-top: 20px;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cyber-grid">
+        
+        <!-- OPERATOR PANEL -->
+        <div class="panel">
+            <div class="terminal-header">
+                <div class="dots">
+                    <div class="dot dot-r"></div>
+                    <div class="dot dot-y"></div>
+                    <div class="dot dot-g"></div>
+                </div>
+                <div>SECURE_CORE_v4.2.8 // ACCESS: GRANTED</div>
+            </div>
+            
+            <p style="font-size: 11px; color: var(--neon-green); margin-bottom: 5px;">[+] INITIALIZING ORBITAL PROTOCOL...</p>
+            <h1 class="profile-title">MOHAMMED</h1>
+            <div class="glitch-text">> <span id="type-target"></span></div>
+            
+            <p style="font-size: 13px; line-height: 1.6; color: #94a3b8; border-top: 1px dashed #1e293b; padding-top: 15px;">
+                محلل أنظمة خبير، متخصص في كشف الثغرات، اختبار الاختراق، وحماية البنيات التحتية الرقمية. شغوف بفك تشفير الأنظمة المعقدة وإدارتها أمنياً.
+            </p>
+
+            <div class="stats-grid">
+                <div class="stat-item"><span class="stat-label">STATUS:</span> <span class="stat-value">STABLE</span></div>
+                <div class="stat-item"><span class="stat-label">FIREWALL:</span> <span class="stat-value">ACTIVE</span></div>
+                <div class="stat-item"><span class="stat-label">IDENTITY:</span> <span class="stat-value active">ANONYMOUS</span></div>
+                <div class="stat-item"><span class="stat-label">LOCATION:</span> <span class="stat-value active">MOROCCO</span></div>
+            </div>
+        </div>
+
+        <!-- SPECIAL SKILLS PANEL -->
+        <div class="panel panel-green">
+            <div class="terminal-header">
+                <div class="dots"><div class="dot dot-g"></div></div>
+                <div>CORE_SKILLS_MATRIX</div>
+            </div>
+
+            <div class="skill-bar">
+                <div class="skill-info"><span>[✓] Penetration Testing</span> <span>90%</span></div>
+                <div class="skill-progress-bg"><div class="skill-progress" style="width: 90%;"></div></div>
+            </div>
+            <div class="skill-bar">
+                <div class="skill-info"><span>[✓] Network Security & Analysis</span> <span>85%</span></div>
+                <div class="skill-progress-bg"><div class="skill-progress" style="width: 85%;"></div></div>
+            </div>
+            <div class="skill-bar">
+                <div class="skill-info"><span>[✓] Python & Automation Linux</span> <span>80%</span></div>
+                <div class="skill-progress-bg"><div class="skill-progress" style="width: 80%;"></div></div>
+            </div>
+        </div>
+
+        <!-- LIVE LOGS COMPONENT -->
+        <div class="panel" style="border-left: 4px solid var(--neon-red);">
+            <div class="terminal-header">
+                <div>[!] SYSTEM_LOGS_STREAM</div>
+                <div style="color: var(--neon-red); animation: pulse 1s infinite;">● LIVE</div>
+            </div>
+            <div class="logs-area" id="log-screen"></div>
+        </div>
+
+        <!-- COMMAND LINKS -->
+        <div class="panel">
+            <div class="terminal-header">
+                <div>LAUNCH_EXTERNAL_CONNECTIONS</div>
+            </div>
+            <div class="cyber-links">
+                <a href="https://www.instagram.com/med.bk_09?igsh=cmdvM2hmZDlhZD8y" class="cyber-btn insta-btn" target="_blank">[ EXECUTE ] CONNECT_VIA_INSTAGRAM</a>
+                <a href="mailto:mohammedboukhanfra515@gmail.com" class="cyber-btn">[ ACTION ] TRANSMIT_DIRECT_EMAIL</a>
+                <a href="#" class="cyber-btn" onclick="alert('Access Denied: Repositories encrypted.'); return false;">[ SECURE ] DECRYPT_PROJECT_ARCHIVE</a>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer">
+        SYSTEM PROPERTY OF MOHAMMED // ALL RIGHTS PROTECTED BY QUANTUM CRITICAL WALL
+    </div>
+
+    <script>
+        // Typing Animation
+        const roles = ["Cybersecurity Analyst", "Penetration Tester", "Linux Kernel Operator", "Full-Stack Security Dev"];
+        let roleIndex = 0; let charIndex = 0; let isDeleting = false;
+        const target = document.getElementById("type-target");
+
+        function typeEffect() {
+            let currentRole = roles[roleIndex];
+            if (isDeleting) {
+                target.textContent = currentRole.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                target.textContent = currentRole.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            let speed = isDeleting ? 40 : 100;
+            if (!isDeleting && charIndex === currentRole.length) {
+                speed = 2000; isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false; roleIndex = (roleIndex + 1) % roles.length; speed = 500;
+            }
+            setTimeout(typeEffect, speed);
+        }
+
+        // Fake Logs Generator
+        const logScreen = document.getElementById("log-screen");
+        const logMessages = [
+            "Connecting to terminal gateway...", "Status: 200 OK", "Bypassing proxy filters...", 
+            "Injecting payload... [SUCCESS]", "Scanning subnet 192.168.1.0/24...", "Packet captured from interface wlan0",
+            "Firewall rule added: DROP ALL", "Encrypted handshake initialized.", "Decrypted hash: MD5(******)",
+            "System check: No critical anomalies found.", "Quantum tunnel established securely."
+        ];
+        function addLog() {
+            let msg = logMessages[Math.floor(Math.random() * logMessages.length)];
+            let time = new Date().toLocaleTimeString();
+            logScreen.innerHTML += `[${time}] ${msg}<br>`;
+            logScreen.scrollTop = logScreen.scrollHeight;
+            if(logScreen.innerHTML.split('<br>').length > 7) {
+                logScreen.innerHTML = logScreen.innerHTML.split('<br>').slice(1).join('<br>');
+            }
+            setTimeout(addLog, Math.random() * 2500 + 1000);
+        }
+
+        window.onload = () => { typeEffect(); addLog(); };
+    </script>
+</body>
+  </html>
+  
